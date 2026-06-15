@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dgppolhfvsc3j" path="res://Assets Godot Runner/Assets Godot Runner/middleground1.png" id="4_18q8y"]
 [ext_resource type="Script" uid="uid://bqywpslhba61w" path="res://script do jogador.tscn.gd" id="5_iok00"]
 [ext_resource type="Texture2D" uid="uid://c3o3xpeddbsoh" path="res://Assets Godot Runner/Assets Godot Runner/player.png" id="6_gkfbr"]
+[ext_resource type="Script" uid="uid://tay67kl168g2" path="res://Cenas/gerador_obstaculos.gd" id="8_83dkb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8x0kr"]
 size = Vector2(570, 32)
@@ -152,3 +153,6 @@ position = Vector2(128, 563)
 scale = Vector2(6.729167, 4.8437505)
 sprite_frames = SubResource("SpriteFrames_mlpyr")
 animation = &"pular"
+
+[node name="GeradorObstaculos" type="Node2D" parent="." unique_id=632007380]
+script = ExtResource("8_83dkb")
