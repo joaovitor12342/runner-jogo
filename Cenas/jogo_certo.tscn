@@ -7,7 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://dgppolhfvsc3j" path="res://Assets Godot Runner/Assets Godot Runner/middleground1.png" id="4_18q8y"]
 [ext_resource type="Script" uid="uid://bqywpslhba61w" path="res://script do jogador.tscn.gd" id="5_iok00"]
 [ext_resource type="Texture2D" uid="uid://c3o3xpeddbsoh" path="res://Assets Godot Runner/Assets Godot Runner/player.png" id="6_gkfbr"]
-[ext_resource type="Script" uid="uid://tay67kl168g2" path="res://Cenas/gerador_obstaculos.gd" id="8_83dkb"]
+[ext_resource type="Script" uid="uid://dfjo5ngn4pkkn" path="res://script do gerador obstaculo.gd" id="8_83dkb"]
+[ext_resource type="Script" uid="uid://d28jc4moek2fr" path="res://Cenas/gerador_item.gd" id="9_reg5n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8x0kr"]
 size = Vector2(570, 32)
@@ -76,6 +77,10 @@ animations = [{
 "name": &"pular",
 "speed": 5.0
 }]
+
+[sub_resource type="LabelSettings" id="LabelSettings_reg5n"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3paca"]
 
 [node name="JogoCerto" type="Node2D" unique_id=1193415231]
 script = ExtResource("1_gkfbr")
@@ -154,5 +159,23 @@ scale = Vector2(6.729167, 4.8437505)
 sprite_frames = SubResource("SpriteFrames_mlpyr")
 animation = &"pular"
 
-[node name="GeradorObstaculos" type="Node2D" parent="." unique_id=632007380]
+[node name="GeradorObstáculo" type="Node2D" parent="." unique_id=1020106458]
 script = ExtResource("8_83dkb")
+
+[node name="GeradorItem" type="Node2D" parent="." unique_id=1928554477]
+script = ExtResource("9_reg5n")
+
+[node name="Status" type="HBoxContainer" parent="." unique_id=740649823]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Vida" type="Label" parent="Status" unique_id=640844923]
+layout_mode = 2
+theme_override_font_sizes/font_size = 890
+text = "Vida "
+label_settings = SubResource("LabelSettings_reg5n")
+
+[node name="Pontos" type="Label" parent="Status" unique_id=1836504542]
+layout_mode = 2
+text = "Pontos"
+label_settings = SubResource("LabelSettings_3paca")

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://3yys1bnbciko"]
+
+[ext_resource type="Texture2D" uid="uid://bvdn55o4w4554" path="res://Assets Godot Runner/Assets Godot Runner/enemies.png" id="1_jja24"]
+[ext_resource type="Script" uid="uid://ccs6q7n2hav0" path="res://Cenas/script do item.tscn.gd" id="1_xruxt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xruxt"]
+atlas = ExtResource("1_jja24")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6f8qp"]
+atlas = ExtResource("1_jja24")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4qapt"]
+atlas = ExtResource("1_jja24")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3sswf"]
+atlas = ExtResource("1_jja24")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jipqn"]
+atlas = ExtResource("1_jja24")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lecdw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xruxt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6f8qp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4qapt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3sswf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jipqn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o2l8v"]
+size = Vector2(208, 96)
+
+[node name="Item" type="Area2D" unique_id=2125535718]
+script = ExtResource("1_xruxt")
+
+[node name="ImagemItem" type="AnimatedSprite2D" parent="." unique_id=516184184]
+scale = Vector2(7.604167, 4.2916665)
+sprite_frames = SubResource("SpriteFrames_lecdw")
+
+[node name="CorpoItem" type="CollisionShape2D" parent="." unique_id=568999969]
+shape = SubResource("RectangleShape2D_o2l8v")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

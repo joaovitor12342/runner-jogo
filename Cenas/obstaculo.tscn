@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://brrm64y17i5nc"]
+
+[ext_resource type="Script" uid="uid://3jlfghqdjiky" path="res://script obstaculo.gd" id="1_jo2yb"]
+[ext_resource type="Texture2D" uid="uid://e6ujly2t4mxu" path="res://Assets Godot Runner/Assets Godot Runner/thorn.png" id="2_am8eb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2kwqw"]
+size = Vector2(243, 80)
+
+[node name="Obstaculo" type="Area2D" unique_id=1416048589]
+script = ExtResource("1_jo2yb")
+
+[node name="ImagemObstaculo" type="Sprite2D" parent="." unique_id=687435840]
+texture_filter = 1
+position = Vector2(132.45834, -44.500004)
+scale = Vector2(16.151043, 15.3125)
+texture = ExtResource("2_am8eb")
+
+[node name="CorpoObstaculo" type="CollisionShape2D" parent="." unique_id=61276689]
+position = Vector2(120.5, 39)
+shape = SubResource("RectangleShape2D_2kwqw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
