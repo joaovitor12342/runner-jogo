@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var velocidade: int
+var jogo_acabou = false
 
 func _ready() -> void:
 	velocidade = 400
@@ -9,7 +10,11 @@ func _process(delta: float) -> void:
 	
 	$Status/Vida.text = "Vidas: " + str(int($Jogador.vidas))
 	$Status/Pontos.text = "Pontos: " + str($Jogador.pontos)
-  
+
+	if $Jogador.vidas <= 0 and not jogo_acabou:
+		jogo_acabou = true
+		get_tree().change_scene_to_file("res://Cenas/menu.tscn")
+
 	$Fundo.position.x -= velocidade * delta * 0.05
 	$Fundo2.position.x -= velocidade * delta * 0.05
 
